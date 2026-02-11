@@ -77,10 +77,10 @@ body {
 }
 #btn__letter{
     position: relative;
-    margin-top: 30px;
+    margin-top: 10px;
     background-color: var(--color-text-pink);
     outline: none;
-    padding: 5px 15px;
+    padding: 8px 18px;
     font-size: 1rem;
     border-radius: 50px;
     border: 3px solid var(--color-black);
@@ -92,6 +92,10 @@ body {
     z-index: 2;
     transform: scale(1);
     transition: all .5s ease-in-out;
+    width: auto;
+    white-space: nowrap;
+
+
 }
 #btn__letter:active{
     transform: scale(0.7);
@@ -180,56 +184,17 @@ body {
         transform: rotate(0deg);
     }
 }
-.date__of__birth, .name{
-    display: flex;
-    justify-content:space-around;
-    align-items: center;
-    background-color: var(--color-text-pink);
-    border-radius: 50px;
-    margin-top: 20px;
-    font-family: "Sriracha", cursive;
-    
-}
-.date__of__birth{
-    border: 3px solid var(--color-black);
-    position: relative;
-    transform: translateY(-100px);
-    z-index: -1;
-    opacity: 0;
-    visibility: hidden;
-    width: 0px;
-    animation: dateOfBirth 5s 9s forwards;
-}
-@keyframes dateOfBirth{
-    20%,40%{
-        width: 0px;
-        height: 0;
-        transform: translateY(0px);
-        opacity: 1;
-        visibility: visible;
-    }
-    45%{
-        transform: translateY(0px);
-        opacity: 1;
-        visibility: visible;
-        width: 300px;
-        height: 0px;
-    }
-    50%,100%{
-        transform: translateY(0px);
-        opacity: 1;
-        visibility: visible;
-        width: 300px;
-        height: 50px;
-    }
-}
+
 .name{
-    position: absolute;
-    padding: 0px 20px;
-    bottom: -20px;
+    margin-top: 15px;
+    position: relative;
+    text-align: center;
+    padding: 8px 20px;
     border: 3px solid var(--color-black);
-    font-family: 'Dancing Script', cursive;
+    border-radius: 50px;
 }
+
+
 .date__of__birth span, .name span{
     font-weight: bold;
     margin: 0px 40px;
@@ -240,6 +205,89 @@ body {
 .name span{
     font-size: 1.7rem;
 }
+
+.date__of__birth{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 0;
+    transform: translateY(30px);
+    animation: showDate 1s 6s forwards;
+}
+
+@keyframes showDate {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button */
+#btn__date {
+    font-family: "Sriracha", cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: var(--color-text-pink);
+    color: var(--color-black);
+    border: 3px solid var(--color-black);
+    border-radius: 50px;
+    padding: 10px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btn__date:hover {
+    background-color: #ff5f6d;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Hidden Lines */
+.lines-box {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #ffe6f0;
+    margin-top: 15px;
+    padding: 0 20px;
+    border-radius: 15px;
+    transition: max-height 0.7s ease, padding 0.7s ease;
+    text-align: center;
+}
+
+.lines-box.show {
+    max-height: 1000px;
+    padding: 20px;
+}
+
+.lines-box p {
+    margin-bottom: 12px;
+    font-size: 1.25rem;   /* text bigger */
+    line-height: 1.7;
+    color: #c2185b;
+}
+
+#btn__date {
+    font-family: "Sriracha", cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: var(--color-text-pink);
+    color: var(--color-black);
+    border: 3px solid var(--color-black);
+    border-radius: 50px;
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+#btn__date:hover {
+    background-color: #ff5f6d;
+    color: white;
+}
+
+
 .right .box__account{
     position: relative;
     transform: translateY(700px);
@@ -706,7 +754,9 @@ body {
     .box__letter .letter__border {
         position: absolute;
         width: 90vw;
-        height: 315px;
+        min-height: 315px;
+        max-height: 85vh;
+        overflow-y: auto;
         background-color: var(--color-white);
         border-radius: 27px;
         padding: 17px;
@@ -883,8 +933,8 @@ body {
 .boxMail .boxMail-container .card1 .userImg img{
     position: absolute;
     object-fit: cover;
-    width: calc(100%);
-    height: calc(100%);
+    width: 100%;
+    height: 100%;
 }
 .boxMail .boxMail-container .card1 h3{
     font-family: 'Dancing Script', cursive;
